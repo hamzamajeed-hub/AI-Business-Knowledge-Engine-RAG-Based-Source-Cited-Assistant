@@ -1,0 +1,38 @@
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  font-family:'Geist',system-ui,sans-serif;
+  background:#0B1020;
+  color:#F8FAFC;
+}
+::-webkit-scrollbar{width:10px;height:10px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:rgba(79,124,255,0.18);border-radius:8px;border:2px solid transparent;background-clip:padding-box;}
+::-webkit-scrollbar-thumb:hover{background:rgba(79,124,255,0.32);background-clip:padding-box;}
+
+@keyframes nx-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes nx-pulse{0%,100%{opacity:.5;transform:scale(1)}50%{opacity:1;transform:scale(1.12)}}
+@keyframes nx-spin{to{transform:rotate(360deg)}}
+@keyframes nx-blink{0%,100%{opacity:1}50%{opacity:.15}}
+@keyframes nx-dot{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+@keyframes nx-shimmer{to{background-position:200% 0}}
+@keyframes nx-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes nx-flow{to{stroke-dashoffset:-24}}
+@keyframes nx-glowpulse{0%,100%{opacity:.35}50%{opacity:.7}}
+
+/* Reduce-motion: kill all animation when the flag is set */
+[data-rm="1"] *{animation:none !important;}
+
+/* Hover affordances ported from the design's style-hover hints */
+.nx-hover{transition:background .15s, border-color .15s, color .15s;}
+.nx-src:hover{background:#16213a !important;border-color:rgba(0,229,255,0.4) !important;}
+.nx-up:hover{color:#00FFB2 !important;border-color:rgba(0,255,178,0.3) !important;}
+.nx-down:hover{color:#FF6B6B !important;border-color:rgba(255,107,107,0.3) !important;}
+.nx-share:hover{color:#fff !important;border-color:rgba(79,124,255,0.4) !important;}
+.nx-related:hover{border-color:rgba(0,229,255,0.35) !important;}
+.nx-suggest:hover{color:#fff !important;border-color:rgba(0,229,255,0.35) !important;background:#16213a !important;}
+.nx-flow-item:hover{border-color:rgba(79,124,255,0.4) !important;}
+.nx-nav:hover{background:#10182C;}
+
+textarea{font-family:'Geist',sans-serif;}
+button{font-family:inherit;}

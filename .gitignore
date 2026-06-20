@@ -1,0 +1,12 @@
+# Intermediate design import artifact (decoded source, not part of the app)
+design_source.html
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Tooling
+.claude/
+node_modules/
