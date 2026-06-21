@@ -198,9 +198,9 @@ function render(){
   const railCol = showRail ? '348px' : '0px';
 
   app.innerHTML = `
-  <div style="display:flex;height:100vh;width:100%;overflow:hidden;font-family:'Geist',sans-serif;background:radial-gradient(1100px 560px at 82% -12%, rgba(123,97,255,0.13), transparent 60%), radial-gradient(900px 520px at -8% 112%, rgba(0,229,255,0.08), transparent 55%), #0B1020;color:#F8FAFC;">
+  <div class="nx-shell" style="display:flex;height:100vh;width:100%;overflow:hidden;font-family:'Geist',sans-serif;background:radial-gradient(1100px 560px at 82% -12%, rgba(123,97,255,0.13), transparent 60%), radial-gradient(900px 520px at -8% 112%, rgba(0,229,255,0.08), transparent 55%), #0B1020;color:#F8FAFC;">
     ${sidebar(screen)}
-    <main style="flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden;">
+    <main class="nx-main" style="flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden;">
       ${topbar(t)}
       ${screen === 'command' ? commandCenter(railCol, showRail)
         : screen === 'gaps' ? gapDetection()
@@ -229,7 +229,7 @@ function sidebar(screen){
 
   const settings = state.settingsOpen ? settingsPanel() : '';
 
-  return `<aside style="width:250px;flex:none;display:flex;flex-direction:column;background:linear-gradient(180deg,#0E1426,#0B1020);border-right:1px solid rgba(79,124,255,0.12);position:relative;">
+  return `<aside class="nx-sidebar" style="width:250px;flex:none;display:flex;flex-direction:column;background:linear-gradient(180deg,#0E1426,#0B1020);border-right:1px solid rgba(79,124,255,0.12);position:relative;">
     <div style="padding:20px 18px 16px;display:flex;align-items:center;gap:11px;">
       <div style="width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#4F7CFF,#7B61FF 55%,#00E5FF);display:flex;align-items:center;justify-content:center;box-shadow:0 0 24px -4px rgba(79,124,255,0.7);">
         <div style="width:13px;height:13px;border:2.5px solid #0B1020;border-radius:4px;transform:rotate(45deg);"></div>
@@ -297,12 +297,12 @@ function settingsPanel(){
 
 /* ---- topbar ---- */
 function topbar(t){
-  return `<header style="flex:none;height:62px;display:flex;align-items:center;gap:16px;padding:0 22px;border-bottom:1px solid rgba(79,124,255,0.1);background:rgba(11,16,32,0.72);backdrop-filter:blur(14px);">
+  return `<header class="nx-topbar" style="flex:none;height:62px;display:flex;align-items:center;gap:16px;padding:0 22px;border-bottom:1px solid rgba(79,124,255,0.1);background:rgba(11,16,32,0.72);backdrop-filter:blur(14px);">
     <div style="min-width:0;">
       <div style="font-size:15px;font-weight:700;letter-spacing:-0.01em;display:flex;align-items:center;gap:9px;">${t[0]}</div>
       <div style="font-family:'Geist Mono',monospace;font-size:10px;color:#5d76a8;margin-top:1px;">${t[1]}</div>
     </div>
-    <div style="flex:1;display:flex;justify-content:center;max-width:520px;margin:0 auto;">
+    <div class="nx-topsearch" style="flex:1;display:flex;justify-content:center;max-width:520px;margin:0 auto;">
       <div style="width:100%;display:flex;align-items:center;gap:9px;background:#10182C;border:1px solid rgba(79,124,255,0.14);border-radius:11px;padding:8px 13px;">
         <span style="display:flex;width:15px;height:15px;color:#5d76a8;">${icons.search}</span>
         <span style="font-size:12.5px;color:#5d76a8;flex:1;">Search 1.2M documents, people, processes…</span>
@@ -313,7 +313,7 @@ function topbar(t){
       <div style="display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,rgba(79,124,255,0.16),rgba(123,97,255,0.16));border:1px solid rgba(123,97,255,0.32);border-radius:10px;padding:7px 11px;cursor:pointer;">
         <span style="width:7px;height:7px;border-radius:50%;background:#7B61FF;box-shadow:0 0 8px #7B61FF;"></span>
         <span style="font-size:12px;font-weight:600;">Nexus-R1</span>
-        <span style="font-family:'Geist Mono',monospace;font-size:9px;color:#a99bff;background:rgba(123,97,255,0.2);padding:1px 5px;border-radius:5px;">reasoning</span>
+        <span class="nx-hide-sm" style="font-family:'Geist Mono',monospace;font-size:9px;color:#a99bff;background:rgba(123,97,255,0.2);padding:1px 5px;border-radius:5px;">reasoning</span>
         <span style="color:#a99bff;font-size:10px;">⌄</span>
       </div>
       <div style="width:36px;height:36px;border-radius:10px;background:#10182C;border:1px solid rgba(79,124,255,0.14);display:flex;align-items:center;justify-content:center;position:relative;cursor:pointer;">
@@ -349,9 +349,9 @@ function commandCenter(railCol, showRail){
   const sendBg = hasInput ? 'linear-gradient(135deg,#00FFB2,#00E5FF)' : 'linear-gradient(135deg,#4F7CFF,#7B61FF)';
   const sendGlow = hasInput ? '0 0 22px -4px rgba(0,255,178,0.7)' : '0 0 18px -6px rgba(79,124,255,0.6)';
 
-  return `<section style="flex:1;min-height:0;display:grid;grid-template-columns:1fr ${railCol};overflow:hidden;">
-    <div style="display:flex;flex-direction:column;min-width:0;overflow:hidden;">
-      <div id="nx-conversation" style="flex:1;overflow-y:auto;padding:26px 30px 16px;">
+  return `<section class="nx-cmd" style="flex:1;min-height:0;display:grid;grid-template-columns:1fr ${railCol};overflow:hidden;">
+    <div class="nx-cmd-main" style="display:flex;flex-direction:column;min-width:0;overflow:hidden;">
+      <div id="nx-conversation" class="nx-conversation" style="flex:1;overflow-y:auto;padding:26px 30px 16px;">
         <div style="max-width:840px;margin:0 auto;display:flex;flex-direction:column;gap:22px;">
           <div style="display:flex;align-items:center;gap:14px;padding:13px 16px;border-radius:14px;background:linear-gradient(120deg,rgba(79,124,255,0.1),rgba(0,229,255,0.05));border:1px solid rgba(79,124,255,0.16);">
             <div style="width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#4F7CFF,#00E5FF);display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 0 26px -6px rgba(0,229,255,0.6);">
@@ -368,7 +368,7 @@ function commandCenter(railCol, showRail){
         </div>
       </div>
 
-      <div style="flex:none;padding:14px 30px 20px;border-top:1px solid rgba(79,124,255,0.1);background:rgba(11,16,32,0.6);">
+      <div class="nx-composer" style="flex:none;padding:14px 30px 20px;border-top:1px solid rgba(79,124,255,0.1);background:rgba(11,16,32,0.6);">
         <div style="max-width:840px;margin:0 auto;">
           <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
             ${modesHtml}
@@ -487,7 +487,7 @@ function rightRail(){
     `<div class="nx-flow-item" style="display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:10px;background:#141D31;border:1px solid rgba(79,124,255,0.1);cursor:pointer;font-size:11.5px;color:#C8D0DE;transition:border-color .15s;"><span style="color:#4F7CFF;">→</span>${w}</div>`
   ).join('');
 
-  return `<aside style="border-left:1px solid rgba(79,124,255,0.1);background:#0C1222;overflow-y:auto;padding:20px 18px;display:flex;flex-direction:column;gap:16px;">
+  return `<aside class="nx-rightrail" style="border-left:1px solid rgba(79,124,255,0.1);background:#0C1222;overflow-y:auto;padding:20px 18px;display:flex;flex-direction:column;gap:16px;">
     <div>
       <div style="display:flex;align-items:center;gap:8px;margin-bottom:11px;">
         <span style="width:5px;height:14px;border-radius:3px;background:linear-gradient(180deg,#7B61FF,#4F7CFF);"></span>
@@ -617,8 +617,8 @@ function gapDetection(){
     `${i>0 ? '<div style="height:1px;background:rgba(255,255,255,0.05);"></div>' : ''}<div style="display:flex;align-items:center;gap:11px;"><span style="font-family:'Geist Mono',monospace;font-size:10px;font-weight:700;color:${u.color};width:34px;flex:none;">${u.count}</span><span style="font-size:12px;color:#D6DDEA;flex:1;">"${u.q}"</span></div>`
   ).join('');
 
-  return `<section style="flex:1;min-height:0;overflow-y:auto;padding:24px 28px 40px;">
-    <div style="display:flex;align-items:center;gap:16px;padding:16px 20px;border-radius:16px;background:linear-gradient(120deg,rgba(255,107,107,0.1),rgba(123,97,255,0.06));border:1px solid rgba(255,107,107,0.2);margin-bottom:20px;">
+  return `<section class="nx-gaps" style="flex:1;min-height:0;overflow-y:auto;padding:24px 28px 40px;">
+    <div class="nx-gaps-hero" style="display:flex;align-items:center;gap:16px;padding:16px 20px;border-radius:16px;background:linear-gradient(120deg,rgba(255,107,107,0.1),rgba(123,97,255,0.06));border:1px solid rgba(255,107,107,0.2);margin-bottom:20px;">
       <div style="width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,#FF6B6B,#7B61FF);display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 0 30px -6px rgba(255,107,107,0.6);">
         <svg viewBox="0 0 24 24" fill="none" stroke="#0B1020" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="width:22px;height:22px;"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17v.5"/></svg>
       </div>
@@ -631,9 +631,9 @@ function gapDetection(){
       </div>
     </div>
 
-    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px;">${kpis}</div>
+    <div class="nx-kpis" style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px;">${kpis}</div>
 
-    <div style="display:grid;grid-template-columns:1.65fr 1fr;gap:20px;align-items:start;">
+    <div class="nx-gaps-grid" style="display:grid;grid-template-columns:1.65fr 1fr;gap:20px;align-items:start;">
       <div>
         <div style="display:flex;align-items:center;gap:9px;margin-bottom:13px;">
           <span style="width:5px;height:16px;border-radius:3px;background:linear-gradient(180deg,#FF6B6B,#7B61FF);"></span>

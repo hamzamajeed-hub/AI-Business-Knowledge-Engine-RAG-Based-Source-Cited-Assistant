@@ -36,3 +36,116 @@ body{
 
 textarea{font-family:'Geist',sans-serif;}
 button{font-family:inherit;}
+
+/* =========================================================================
+   RESPONSIVE LAYERS
+   The app is rendered with inline styles from app.js, so these media-query
+   rules use !important to override the inline grid/width/flex/padding values
+   at tablet and phone breakpoints. Only layout/responsiveness is affected —
+   no content or behavior changes.
+   ========================================================================= */
+
+/* Hide the topbar's centered global-search bar a bit before it gets cramped. */
+@media (max-width:1024px){
+  .nx-topsearch{display:none !important;}
+}
+
+/* ---- Tablet / small-desktop: collapse the command-center right rail and
+   tighten the gap-detection two-column layout. ---- */
+@media (max-width:980px){
+  /* Right rail flows beneath the conversation instead of sitting beside it. */
+  .nx-cmd{
+    display:flex !important;
+    flex-direction:column !important;
+    overflow-y:auto !important;
+  }
+  .nx-cmd-main{flex:none !important;overflow:visible !important;}
+  .nx-conversation{overflow:visible !important;}
+  .nx-rightrail{
+    border-left:none !important;
+    border-top:1px solid rgba(79,124,255,0.1) !important;
+    overflow:visible !important;
+  }
+
+  /* Gap-detection: stack the two-column area. */
+  .nx-gaps-grid{grid-template-columns:1fr !important;}
+  /* KPI strip: two-up instead of four-up. */
+  .nx-kpis{grid-template-columns:repeat(2,1fr) !important;}
+}
+
+/* ---- Phone: collapse the sidebar to a horizontal scrolling nav strip,
+   stack everything, drop the 100vh trap, and tighten padding. ---- */
+@media (max-width:760px){
+  /* Let the page scroll naturally instead of locking to viewport height. */
+  .nx-shell{
+    flex-direction:column !important;
+    height:auto !important;
+    min-height:100vh !important;
+    overflow:visible !important;
+  }
+  .nx-main{overflow:visible !important;}
+
+  /* Sidebar becomes a top bar; its inner nav scrolls horizontally. */
+  .nx-sidebar{
+    width:100% !important;
+    flex-direction:row !important;
+    align-items:center !important;
+    overflow-x:auto !important;
+    border-right:none !important;
+    border-bottom:1px solid rgba(79,124,255,0.12) !important;
+  }
+  /* Trim the bulky brand + org-selector blocks; keep nav and the footer
+     (which holds the settings gear) usable. */
+  .nx-sidebar > div{flex:none !important;}
+  .nx-sidebar > div:nth-child(1),
+  .nx-sidebar > div:nth-child(2){display:none !important;}
+  /* Footer: drop the top border and shrink padding so it fits the row. */
+  .nx-sidebar > div:nth-child(4){
+    border-top:none !important;
+    padding:8px 12px !important;
+  }
+  /* Hide the verbose Live Index card in the footer on phones; keep the
+     user/settings row. */
+  .nx-sidebar > div:nth-child(4) > div:first-child{display:none !important;}
+  .nx-sidebar nav{
+    flex-direction:row !important;
+    overflow-x:auto !important;
+    overflow-y:hidden !important;
+    padding:8px 12px !important;
+    gap:6px !important;
+  }
+  .nx-sidebar nav > div:first-child{display:none !important;} /* "Workspace" label */
+  .nx-sidebar nav .nx-nav{flex:none !important;}
+  /* Keep settings popover anchored to the viewport, not the (now-wide) aside. */
+  .nx-sidebar > div[style*="position:absolute"]{
+    left:14px !important;right:14px !important;bottom:auto !important;top:64px !important;
+  }
+
+  /* Topbar wraps and loses the model "reasoning" tag. */
+  .nx-topbar{
+    height:auto !important;
+    flex-wrap:wrap !important;
+    padding:10px 14px !important;
+    gap:10px !important;
+  }
+  .nx-hide-sm{display:none !important;}
+
+  /* Command center: single column, comfortable padding, room to scroll. */
+  .nx-conversation{padding:18px 14px 12px !important;}
+  .nx-composer{padding:12px 14px 16px !important;}
+
+  /* Gap detection: single-column KPIs + content, tighter outer padding. */
+  .nx-kpis{grid-template-columns:1fr !important;}
+  .nx-gaps{padding:16px 14px 32px !important;}
+  .nx-gaps-hero{flex-wrap:wrap !important;padding:14px !important;}
+}
+
+/* ---- Very small phones (~360px): nudge type/padding down a touch more. ---- */
+@media (max-width:380px){
+  .nx-conversation{padding:14px 10px 10px !important;}
+  .nx-composer{padding:10px 10px 14px !important;}
+  .nx-gaps{padding:14px 10px 28px !important;}
+}
+
+/* Fluid media safety net (no <img> today, but future-proofs the shell). */
+img,video,svg{max-width:100%;}
